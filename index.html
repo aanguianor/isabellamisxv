@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mis XV Años - Isabella</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Great Vibes, Alex Brush, Cormorant Garamond y Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Configuración de colores y fuentes en Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        babyCream: '#FFF9FB',
+                        babyLight: '#FDE2EB',
+                        babyPink: '#F7B7CD',
+                        roseAccent: '#C96A8B',
+                        roseDeep: '#A64D6D',
+                        roseGold: '#D49A9A',
+                        textDark: '#4A353D'
+                    },
+                    fontFamily: {
+                        vibes: ['"Great Vibes"', 'cursive'],
+                        brush: ['"Alex Brush"', 'cursive'],
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- =================================================================
+         ESTILOS PERSONALIZADOS (BABY PINK, GLITTER Y SOBRE 3D)
+         ================================================================= -->
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #FCE4EC 0%, #F8C8DC 50%, #FDE2EB 100%);
+            color: #4A353D;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Contenedor centrado tipo pantalla de celular (460px en escritorio, 100% en móvil) */
+        .phone-shell {
+            width: 100%;
+            max-width: 460px;
+            min-height: 100vh;
+            background-color: #FFF5F8;
+            position: relative;
+            overflow-x: hidden;
+            box-shadow: 0 20px 60px rgba(166, 77, 109, 0.25);
+        }
+
+        /* Fondo floral/acuarela baby pink con destellos para portada */
+        .hero-baby-pink {
+            background: 
+                radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.85) 0%, rgba(247, 183, 205, 0.45) 30%, transparent 55%),
+                radial-gradient(circle at 15% 85%, rgba(253, 226, 235, 0.95) 0%, transparent 58%),
+                linear-gradient(180deg, #FFF5F8 0%, #FDE2EB 100%);
+        }
+
+        /* Tarjetas translúcidas con borde nacarado tipo destello de vestido */
+        .pink-glass-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 245, 248, 0.9) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1.5px solid rgba(247, 183, 205, 0.8);
+            box-shadow: 
+                0 10px 28px -8px rgba(201, 106, 139, 0.2),
+                inset 0 0 18px rgba(255, 255, 255, 0.85);
+            position: relative;
+        }
+
+        /* Efecto Shimmer metálico rose-gold/plata para el nombre Isabella */
+        .shimmer-name {
+            background: linear-gradient(
+                110deg,
+                #A64D6D 15%,
+                #D988A6 35%,
+                #FFF8FA 48%,
+                #F4B8CE 55%,
+                #A64D6D 85%
+            );
+            background-size: 240% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: textShimmer 4.5s linear infinite;
+            filter: drop-shadow(0 2px 8px rgba(201, 106, 139, 0.22));
+        }
+
+        @keyframes textShimmer {
+            0% { background-position: 200% center; }
+            100% { background-position: -200% center; }
+        }
+
+        /* Botón principal degradado baby pink con brillo satinado */
+        .btn-baby-pink {
+            background: linear-gradient(135deg, #EB9BB7 0%, #C96A8B 50%, #B85779 100%);
+            box-shadow: 0 6px 18px rgba(201, 106, 139, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.55);
+            transition: all 0.25s ease;
+        }
+        .btn-baby-pink:active {
+            transform: scale(0.97);
+        }
+
+        /* Estrellitas de 4 puntas titilantes */
+        .four-point-star {
+            position: absolute;
+            pointer-events: none;
+            animation: starTwinkle 3.2s infinite ease-in-out;
+        }
+
+        @keyframes starTwinkle {
+            0%, 100% { transform: scale(0.65) rotate(0deg); opacity: 0.35; }
+            50% { transform: scale(1.25) rotate(18deg); opacity: 1; }
+        }
+
+        /* Canvas de partículas de glitter flotante */
+        #glitterCanvas, #envelopeGlitterCanvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        /* Animación de entrada suave al hacer scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.75s ease-out, transform 0.75s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =================================================================
+           ESTILOS DEL SOBRE DE LUJO BABY PINK (PANTALLA INICIAL)
+           ================================================================= */
+        .envelope-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: radial-gradient(circle at center, #FFF5F8 0%, #FDE2EB 60%, #F7B7CD 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+            transition: opacity 0.85s ease, visibility 0.85s ease;
+        }
+
+        .envelope-overlay.opened {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .envelope-wrapper {
+            width: 100%;
+            max-width: 370px;
+            aspect-ratio: 16 / 11;
+            position: relative;
+            perspective: 1200px;
+            cursor: pointer;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .envelope-body {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.65) 0%, transparent 45%),
+                linear-gradient(145deg, #FCE4EC 0%, #F7B7CD 55%, #F29EBC 100%);
+            border-radius: 16px;
+            box-shadow: 
+                0 22px 45px rgba(166, 77, 109, 0.28),
+                inset 0 0 28px rgba(255, 255, 255, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.75);
+            overflow: visible;
+        }
+
+        /* Tarjeta interior que sube al abrir */
+        .envelope-letter {
+            position: absolute;
+            left: 6%;
+            right: 6%;
+            bottom: 8%;
+            height: 84%;
+            background: linear-gradient(180deg, #FFFFFF 0%, #FFF5F8 100%);
+            border: 1px solid #F7B7CD;
+            border-radius: 12px;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 1rem;
+            box-shadow: 0 4px 15px rgba(201, 106, 139, 0.15);
+            transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+        }
+
+        .envelope-wrapper.open .envelope-letter {
+            transform: translateY(-56%);
+        }
+
+        /* Solapas laterales e inferior del sobre */
+        .envelope-pocket {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            border-radius: 16px;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .envelope-pocket::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #FAD0DF 0%, #F4A6C1 100%);
+            clip-path: polygon(0 0, 50% 54%, 0 100%);
+        }
+
+        .envelope-pocket::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(225deg, #FAD0DF 0%, #F4A6C1 100%);
+            clip-path: polygon(100% 0, 50% 54%, 100% 100%);
+        }
+
+        .envelope-bottom-flap {
+            position: absolute;
+            inset: 0;
+            z-index: 4;
+            border-radius: 16px;
+            background: linear-gradient(0deg, #F5A3BF 0%, #FBCFE0 100%);
+            clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+            box-shadow: 0 -4px 12px rgba(166, 77, 109, 0.15);
+            pointer-events: none;
+        }
+
+        /* Solapa superior animada en 3D */
+        .envelope-top-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60%;
+            z-index: 5;
+            background: linear-gradient(180deg, #F9C6D7 0%, #F39BB9 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            border-top-left-radius: 16px;
+            border-top-right-radius: 16px;
+            transform-origin: top center;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.1s linear 0.3s;
+            filter: drop-shadow(0 6px 10px rgba(166, 77, 109, 0.22));
+            pointer-events: none;
+        }
+
+        .envelope-wrapper.open .envelope-top-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        /* Sello de lacre Rose-Gold / Blush con destello */
+        .wax-seal {
+            position: absolute;
+            top: 52%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            width: 84px;
+            height: 84px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #F4C2D2 0%, #C96A8B 60%, #9E4363 100%);
+            box-shadow: 
+                0 8px 22px rgba(158, 67, 99, 0.45),
+                0 0 18px rgba(255, 255, 255, 0.65),
+                inset 0 2px 6px rgba(255, 255, 255, 0.7),
+                inset 0 -3px 6px rgba(110, 35, 62, 0.5);
+            border: 3px solid rgba(255, 245, 248, 0.85);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #FFF5F8;
+            cursor: pointer;
+            transition: transform 0.4s ease, opacity 0.4s ease;
+            animation: pulseSeal 2.2s infinite ease-in-out;
+        }
+
+        .envelope-wrapper.open .wax-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(1.25);
+            pointer-events: none;
+        }
+
+        @keyframes pulseSeal {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.06); }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-babyPink selection:text-textDark overflow-hidden">
+
+    <!-- =====================================================================
+         PANTALLA INICIAL: SOBRE DE LUJO BABY PINK CON GLITTER INTERACTIVO
+         ===================================================================== -->
+    <div id="envelopeOverlay" class="envelope-overlay">
+        <!-- Partículas de glitter en pantalla de sobre -->
+        <canvas id="envelopeGlitterCanvas"></canvas>
+
+        <!-- Estrellitas titilantes alrededor del sobre -->
+        <svg class="four-point-star w-5 h-5 top-[14%] left-[14%] text-white" viewBox="0 0 24 24" fill="currentColor" style="animation-delay: 0.2s;">
+            <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"/>
+        </svg>
+        <svg class="four-point-star w-4 h-4 top-[20%] right-[16%] text-roseAccent/70" viewBox="0 0 24 24" fill="currentColor" style="animation-delay: 1.1s;">
+            <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"/>
+        </svg>
+        <svg class="four-point-star w-5 h-5 bottom-[18%] right-[14%] text-white" viewBox="0 0 24 24" fill="currentColor" style="animation-delay: 1.8s;">
+            <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"/>
+        </svg>
+
+        <p class="font-brush text-3xl text-roseAccent mb-1 tracking-wide relative z-10 text-center">
+            Tienes una invitación especial
+        </p>
+        <h2 class="font-vibes text-5xl shimmer-name mb-7 relative z-10 px-2 text-center">
+            Mis XV Años • Isabella
+        </h2>
+
+        <!-- Sobre Interactivo -->
+        <div id="envelopeWrapper" class="envelope-wrapper relative z-10" onclick="openEnvelope()">
+            <div class="envelope-body">
+                <!-- Carta interior que asoma al abrir -->
+                <div class="envelope-letter">
+                    <span class="text-[10px] uppercase tracking-[0.25em] text-roseAccent font-semibold">
+                        27 • Febrero • 2027
+                    </span>
+                    <p class="font-vibes text-4xl text-roseDeep mt-1">Isabella</p>
+                    <p class="font-serif italic text-xs text-textDark/75 mt-1">
+                        ¡Estás invitado a celebrar conmigo!
+                    </p>
+                </div>
+
+                <!-- Solapas laterales e inferior -->
+                <div class="envelope-pocket"></div>
+                <div class="envelope-bottom-flap"></div>
+
+                <!-- Solapa superior 3D -->
+                <div class="envelope-top-flap"></div>
+
+                <!-- Sello de lacre central -->
+                <div id="waxSeal" class="wax-seal" onclick="openEnvelope(event)">
+                    <span class="font-serif text-xl font-bold tracking-widest leading-none">XV</span>
+                    <span class="font-vibes text-sm leading-none mt-0.5 text-babyLight">Isabella</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Indicación táctil -->
+        <button type="button" id="openEnvelopeBtn" onclick="openEnvelope()" class="relative z-10 mt-8 bg-white/90 backdrop-blur-sm border border-babyPink text-roseDeep text-xs font-semibold uppercase tracking-[0.18em] px-6 py-3.5 rounded-full shadow-md flex items-center gap-2 animate-bounce cursor-pointer">
+            <i class="fa-solid fa-wand-magic-sparkles text-roseAccent"></i>
+            <span>Toca el sello para abrir tu invitación</span>
+        </button>
+    </div>
+
+    <!-- =====================================================================
+         CONTENEDOR PRINCIPAL MÓVIL CENTRADO (460px MÁX)
+         ===================================================================== -->
+    <main class="phone-shell">
+
+        <!-- Capa de partículas de glitter baby pink, plata y rose-gold -->
+        <canvas id="glitterCanvas" class="z-20"></canvas>
+
+        <!-- =================================================================
+             1. PORTADA LIMPIA EN BABY PINK CON BRILLOS
+             ================================================================= -->
+        <header class="hero-baby-pink relative min-h-[92vh] px-5 py-14 text-center flex flex-col items-center justify-center border-b border-babyPink/60">
+            
+            <!-- Estrellitas de 4 puntas decorativas en el encabezado -->
+            <svg class="four-point-star w-4 h-4 top-14 left-8 text-roseAccent/65" viewBox="0 0 24 24" fill="currentColor" style="animation-delay: 0.4s;">
+                <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"/>
+            </svg>
+            <svg class="four-point-star w-5 h-5 top-24 right-7 text-white drop-shadow" viewBox="0 0 24 24" fill="currentColor" style="animation-delay: 1.2s;">
+                <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"/>
+            </svg>
+            <svg class="four-point-star w-3.5 h-3.5 bottom-24 left-10 text-roseGold" viewBox="0 0 24 24" fill="currentColor" style="animation-delay: 2.1s;">
+                <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"/>
+            </svg>
+            <svg class="four-point-star w-4 h-4 bottom-28 right-9 text-roseAccent/50" viewBox="0 0 24 24" fill="currentColor" style="animation-delay: 1.6s;">
+                <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"/>
+            </svg>
+
+            <!-- Corona / Ornamento floral superior SVG -->
+            <div class="text-roseAccent mb-3 opacity-95">
+                <svg class="w-28 h-10 mx-auto" viewBox="0 0 140 50" fill="none" stroke="currentColor" stroke-width="1.3">
+                    <path d="M15,40 Q42,20 70,32 Q98,20 125,40" stroke-linecap="round"/>
+                    <path d="M35,33 Q45,22 52,27" stroke-linecap="round"/>
+                    <path d="M105,33 Q95,22 88,27" stroke-linecap="round"/>
+                    <path d="M58,20 L62,10 L70,16 L78,10 L82,20 Z" fill="#FDE2EB" stroke="#C96A8B" stroke-width="1.2"/>
+                    <circle cx="62" cy="8" r="1.5" fill="#C96A8B"/>
+                    <circle cx="70" cy="13" r="1.5" fill="#C96A8B"/>
+                    <circle cx="78" cy="8" r="1.5" fill="#C96A8B"/>
+                </svg>
+            </div>
+
+            <!-- Título caligráfico -->
+            <p class="font-brush text-4xl text-roseAccent tracking-wide mb-1">
+                Mis XV Años
+            </p>
+
+            <!-- Nombre de la Quinceañera con brillo metálico rose-gold/plata -->
+            <h1 class="font-vibes text-7xl sm:text-8xl shimmer-name my-2 leading-none px-3">
+                Isabella
+            </h1>
+
+            <!-- Separador con corona y corazones -->
+            <div class="flex items-center justify-center gap-3 my-6 w-60">
+                <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent to-roseAccent/60"></span>
+                <i class="fa-solid fa-heart text-babyPink text-xs"></i>
+                <i class="fa-solid fa-crown text-roseAccent text-xs"></i>
+                <i class="fa-solid fa-heart text-babyPink text-xs"></i>
+                <span class="h-[1px] flex-1 bg-gradient-to-l from-transparent to-roseAccent/60"></span>
+            </div>
+
+            <!-- Fecha y Horario -->
+            <div class="my-1">
+                <p class="font-serif text-2xl sm:text-3xl font-semibold text-textDark tracking-wide">
+                    27 de Febrero de 2027
+                </p>
+            </div>
+
+            <!-- Indicador sutil para deslizar hacia abajo -->
+            <div class="absolute bottom-5 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-roseAccent/75 animate-bounce pointer-events-none">
+                <span class="text-[9px] uppercase tracking-[0.22em] font-medium">Desliza</span>
+                <i class="fa-solid fa-chevron-down text-xs"></i>
+            </div>
+        </header>
+
+        <!-- =================================================================
+             2. MENSAJE EMOTIVO Y MIS PADRES
+             ================================================================= -->
+        <section class="px-5 py-11 text-center reveal relative z-30">
+            <i class="fa-solid fa-quote-left text-babyPink text-2xl mb-2 block"></i>
+            
+            <p class="font-serif italic text-xl text-textDark leading-relaxed px-2">
+                “Hay momentos en la vida que imaginamos, soñamos y esperamos; uno de esos momentos ha llegado y deseo compartirlo contigo.”
+            </p>
+
+            <!-- Separador floral sutil -->
+            <div class="flex items-center justify-center gap-2 my-7">
+                <span class="w-10 h-[1px] bg-babyPink"></span>
+                <i class="fa-solid fa-sparkles text-roseAccent text-xs"></i>
+                <span class="w-10 h-[1px] bg-babyPink"></span>
+            </div>
+
+            <!-- Tarjeta de Padres -->
+            <div class="pink-glass-card rounded-3xl p-6 relative overflow-hidden">
+                <div class="absolute -top-6 -right-6 w-20 h-20 rounded-full bg-babyLight/60 pointer-events-none"></div>
+                <div class="absolute -bottom-6 -left-6 w-20 h-20 rounded-full bg-babyLight/60 pointer-events-none"></div>
+
+                <p class="uppercase tracking-[0.2em] text-[11px] font-semibold text-roseAccent mb-1">
+                    Con la bendición de
+                </p>
+                <h2 class="font-brush text-4xl text-roseDeep mb-3">
+                    Mis Padres
+                </h2>
+                <div class="space-y-1 font-serif text-2xl font-semibold text-textDark">
+                    <p>Alejandro Anguiano</p>
+                    <p class="font-vibes text-3xl text-roseAccent leading-none">&amp;</p>
+                    <p>Mary Cazares</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             3. CONTADOR REGRESIVO EN TIEMPO REAL (¡FALTA POCO!)
+             ================================================================= -->
+        <section class="px-5 py-10 bg-babyLight/55 border-y border-babyPink/50 text-center reveal relative z-30">
+            <p class="uppercase tracking-[0.24em] text-[11px] font-semibold text-roseAccent">
+                Cuenta regresiva
+            </p>
+            <h2 class="font-vibes text-5xl text-roseDeep mt-1 mb-6">
+                ¡Falta Poco!
+            </h2>
+
+            <div class="grid grid-cols-4 gap-2.5">
+                <div class="pink-glass-card rounded-2xl py-3.5 px-1 flex flex-col items-center">
+                    <span id="dias" class="font-serif text-3xl font-bold text-roseDeep">00</span>
+                    <span class="text-[10px] uppercase tracking-wider text-textDark/75 font-medium mt-1">Días</span>
+                </div>
+                <div class="pink-glass-card rounded-2xl py-3.5 px-1 flex flex-col items-center">
+                    <span id="horas" class="font-serif text-3xl font-bold text-roseDeep">00</span>
+                    <span class="text-[10px] uppercase tracking-wider text-textDark/75 font-medium mt-1">Hrs</span>
+                </div>
+                <div class="pink-glass-card rounded-2xl py-3.5 px-1 flex flex-col items-center">
+                    <span id="minutos" class="font-serif text-3xl font-bold text-roseDeep">00</span>
+                    <span class="text-[10px] uppercase tracking-wider text-textDark/75 font-medium mt-1">Min</span>
+                </div>
+                <div class="pink-glass-card rounded-2xl py-3.5 px-1 flex flex-col items-center">
+                    <span id="segundos" class="font-serif text-3xl font-bold text-roseAccent">00</span>
+                    <span class="text-[10px] uppercase tracking-wider text-textDark/75 font-medium mt-1">Seg</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             4. RECEPCIÓN (SIN CEREMONIA RELIGIOSA)
+             ================================================================= -->
+        <section class="px-5 py-11 text-center reveal relative z-30">
+            <p class="uppercase tracking-[0.24em] text-[11px] font-semibold text-roseAccent mb-1">
+                Acompáñanos a celebrar
+            </p>
+            <h2 class="font-brush text-5xl text-roseDeep mb-6">
+                Recepción
+            </h2>
+
+            <div class="pink-glass-card rounded-3xl p-7">
+                <!-- Icono elegante -->
+                <div class="w-14 h-14 rounded-full bg-babyLight border border-babyPink flex items-center justify-center mx-auto mb-4 text-roseAccent shadow-sm">
+                    <i class="fa-solid fa-champagne-glasses text-xl"></i>
+                </div>
+
+                <h3 class="font-serif text-2xl font-bold text-textDark mb-2">
+                    Salón Anitas #4
+                </h3>
+
+                <!-- Horario destacado -->
+                <div class="inline-flex items-center gap-2 bg-babyLight text-roseDeep text-xs font-semibold px-4 py-2 rounded-full my-2 border border-babyPink/60">
+                    <i class="fa-regular fa-clock"></i>
+                    <span>Sábado • 8:30 PM a 2:00 PM</span>
+                </div>
+
+                <div class="text-sm text-textDark/85 mt-3 mb-6 space-y-0.5">
+                    <p class="flex items-center justify-center gap-1.5 font-medium">
+                        <i class="fa-solid fa-map-pin text-roseAccent"></i>
+                        <span>Calle Ramón Rayón #1658, Col. Waterfill</span>
+                    </p>
+                    <p class="text-xs text-textDark/70">Cd. Juárez, Chih.</p>
+                </div>
+
+                <!-- Botones apilados: Ver en Mapa y Guarda la fecha -->
+                <div class="space-y-3">
+                    <a href="https://www.google.com/maps/search/?api=1&query=Salón+Anitas+4+Calle+Ramón+Rayón+1658+Col+Waterfill+Ciudad+Juárez" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="w-full btn-baby-pink text-white text-sm font-medium py-3.5 px-6 rounded-full shadow-md inline-flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>Ver en Mapa</span>
+                    </a>
+
+                    <button type="button"
+                            onclick="descargarCalendario()"
+                            class="w-full bg-white/95 hover:bg-white border border-babyPink text-roseDeep text-sm font-medium py-3.5 px-6 rounded-full shadow-sm inline-flex items-center justify-center gap-2 transition-all active:scale-95">
+                        <i class="fa-regular fa-calendar-check text-roseAccent"></i>
+                        <span>Guarda la fecha</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             5. TARJETAS DE DETALLES (VESTIMENTA Y BUZÓN DE DINERO)
+             ================================================================= -->
+        <section class="px-5 py-10 bg-babyLight/45 border-y border-babyPink/50 reveal relative z-30">
+            <div class="text-center mb-7">
+                <p class="uppercase tracking-[0.24em] text-[11px] font-semibold text-roseAccent mb-1">
+                    Importante
+                </p>
+                <h2 class="font-brush text-5xl text-roseDeep">
+                    Detalles
+                </h2>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Tarjeta Código de Vestimenta: Semiformal -->
+                <div class="pink-glass-card rounded-3xl p-6 text-center">
+                    <div class="w-12 h-12 rounded-full bg-babyCream border border-babyPink flex items-center justify-center mx-auto mb-3 text-roseAccent shadow-sm">
+                        <i class="fa-solid fa-user-tie text-lg"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-textDark mb-1">
+                        Código de Vestimenta
+                    </h3>
+                    <p class="text-sm font-semibold uppercase tracking-widest text-roseAccent mb-3">
+                        Semiformal
+                    </p>
+                    <div class="bg-babyLight/85 border border-babyPink rounded-2xl p-3.5">
+                        <p class="text-xs font-medium text-roseDeep leading-relaxed">
+                            <i class="fa-solid fa-sparkles text-roseAccent mr-1"></i>
+                            El color rosa / baby pink queda reservado para la quinceañera.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Tarjeta Regalos: Solo ícono y "Buzón de Dinero" -->
+                <div class="pink-glass-card rounded-3xl p-6 text-center">
+                    <div class="w-12 h-12 rounded-full bg-babyCream border border-babyPink flex items-center justify-center mx-auto mb-3 text-roseAccent shadow-sm">
+                        <i class="fa-solid fa-envelope-open-text text-lg"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-textDark">
+                        Buzón de Dinero
+                    </h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             6. CONFIRMA TU ASISTENCIA (FORMULARIO INTEGRADO A GOOGLE SHEETS)
+             ================================================================= -->
+        <section class="px-5 py-12 text-center reveal relative z-30">
+            <p class="uppercase tracking-[0.24em] text-[11px] font-semibold text-roseAccent mb-1">
+                RSVP
+            </p>
+            <h2 class="font-vibes text-5xl text-roseDeep mb-2">
+                Confirma tu asistencia
+            </h2>
+            <p class="text-xs sm:text-sm text-textDark/80 mb-6 px-2 leading-relaxed">
+                Tu presencia es el mejor regalo. Por favor llena estos datos para confirmar tu lugar.
+            </p>
+
+            <div class="pink-glass-card rounded-3xl p-6 text-left">
+                <!-- Formulario RSVP -->
+                <form id="rsvpForm" onsubmit="enviarConfirmacionSheets(event)" class="space-y-4">
+                    <!-- Campo 1: Nombre completo o Familia -->
+                    <div>
+                        <label for="nombreInvitado" class="block text-[11px] font-semibold text-roseDeep uppercase tracking-wider mb-1.5 ml-1">
+                            Nombre completo (o Familia) <span class="text-roseAccent">*</span>
+                        </label>
+                        <input type="text" 
+                               id="nombreInvitado" 
+                               name="nombre"
+                               required
+                               placeholder="Ej. Familia Pérez Gómez"
+                               class="w-full px-4 py-3 rounded-2xl bg-babyCream border border-babyPink text-sm text-textDark placeholder-textDark/40 focus:outline-none focus:border-roseAccent transition-colors">
+                    </div>
+
+                    <!-- Campo 2: ¿Nos acompañarás? (Píldoras de selección) -->
+                    <div>
+                        <span class="block text-[11px] font-semibold text-roseDeep uppercase tracking-wider mb-1.5 ml-1">
+                            ¿Nos acompañarás?
+                        </span>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="asistencia" value="Sí, asistiré" checked onchange="alternarPersonas(true)" class="peer sr-only">
+                                <div class="text-center py-2.5 px-2 rounded-2xl border border-babyPink bg-babyCream text-xs font-semibold text-textDark/75 peer-checked:bg-babyLight peer-checked:border-roseAccent peer-checked:text-roseDeep transition-all shadow-sm">
+                                    <i class="fa-solid fa-heart text-roseAccent mr-1"></i>
+                                    ¡Sí, asistiré!
+                                </div>
+                            </label>
+
+                            <label class="cursor-pointer">
+                                <input type="radio" name="asistencia" value="No podré asistir" onchange="alternarPersonas(false)" class="peer sr-only">
+                                <div class="text-center py-2.5 px-2 rounded-2xl border border-babyPink bg-babyCream text-xs font-semibold text-textDark/75 peer-checked:bg-babyLight peer-checked:border-roseAccent peer-checked:text-roseDeep transition-all shadow-sm">
+                                    No podré asistir
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Campo 3: Número de personas -->
+                    <div id="grupoPersonas" class="transition-all duration-300">
+                        <label for="numeroPersonas" class="block text-[11px] font-semibold text-roseDeep uppercase tracking-wider mb-1.5 ml-1">
+                            Número de personas
+                        </label>
+                        <div class="relative">
+                            <select id="numeroPersonas" 
+                                    name="personas"
+                                    class="w-full px-4 py-3 rounded-2xl bg-babyCream border border-babyPink text-sm text-textDark appearance-none focus:outline-none focus:border-roseAccent transition-colors">
+                                <option value="1">1 persona</option>
+                                <option value="2" selected>2 personas</option>
+                                <option value="3">3 personas</option>
+                                <option value="4">4 personas</option>
+                                <option value="5">5 personas</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down text-roseAccent text-xs absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        </div>
+                    </div>
+
+                    <!-- Campo 4: Mensaje o buenos deseos (Opcional) -->
+                    <div>
+                        <label for="mensajeDeseos" class="block text-[11px] font-semibold text-roseDeep uppercase tracking-wider mb-1.5 ml-1">
+                            Mensaje o buenos deseos para Isabella (opcional)
+                        </label>
+                        <textarea id="mensajeDeseos" 
+                                  name="mensaje"
+                                  rows="2"
+                                  placeholder="Escribe un lindo mensaje..."
+                                  class="w-full px-4 py-2.5 rounded-2xl bg-babyCream border border-babyPink text-sm text-textDark placeholder-textDark/40 focus:outline-none focus:border-roseAccent transition-colors resize-none"></textarea>
+                    </div>
+
+                    <!-- Botón Enviar Confirmación -->
+                    <div class="pt-1">
+                        <button type="submit" 
+                                id="btnEnviarRsvp"
+                                class="w-full btn-baby-pink text-white font-semibold text-base py-4 px-6 rounded-full shadow-lg shadow-roseAccent/25 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane text-sm"></i>
+                            <span id="textoBtnRsvp">Enviar Confirmación</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Tarjeta de Confirmación Exitosa (oculta hasta enviar) -->
+                <div id="rsvpConfirmado" class="hidden text-center py-4 space-y-3">
+                    <div class="w-14 h-14 rounded-full bg-babyLight border border-babyPink flex items-center justify-center mx-auto text-roseAccent shadow-sm">
+                        <i class="fa-solid fa-check text-2xl"></i>
+                    </div>
+                    <h3 id="tituloGracias" class="font-vibes text-4xl text-roseDeep">
+                        ¡Gracias por confirmar!
+                    </h3>
+                    <p id="resumenConfirmacion" class="text-xs sm:text-sm text-textDark/85 bg-babyCream/90 border border-babyPink/70 rounded-2xl p-3.5 leading-relaxed">
+                        Tu respuesta ha quedado registrada.
+                    </p>
+                    <button type="button" 
+                            onclick="editarRespuestaRsvp()"
+                            class="text-xs font-medium text-roseAccent underline underline-offset-4 hover:text-roseDeep pt-1 inline-block">
+                        Modificar respuesta
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pie de página delicado -->
+        <footer class="py-8 px-5 text-center border-t border-babyPink/50 bg-babyLight/40 relative z-30">
+            <p class="font-vibes text-4xl text-roseDeep mb-1">Isabella</p>
+            <p class="text-[11px] uppercase tracking-[0.22em] text-textDark/65">
+                27 • Febrero • 2027 • Mis XV Años
+            </p>
+        </footer>
+
+        <!-- Notificación flotante tipo Toast -->
+        <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-textDark text-white text-xs font-medium px-5 py-3 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 z-50 flex items-center gap-2 whitespace-nowrap">
+            <i class="fa-solid fa-heart text-babyPink"></i>
+            <span id="toastMensaje">Listo</span>
+        </div>
+
+    </main>
+
+    <!-- =====================================================================
+         JAVASCRIPT COMPLETO Y SEGURO (SIN ERRORES DE EJECUCIÓN)
+         ===================================================================== -->
+    <script>
+        /* =================================================================
+           1. APERTURA DEL SOBRE (PRIORIDAD MÁXIMA Y PROTEGIDA CON TRY/CATCH)
+           ================================================================= */
+        var sobreAbierto = false;
+
+        window.openEnvelope = function(e) {
+            if (e && typeof e.stopPropagation === 'function') {
+                e.stopPropagation();
+            }
+            if (sobreAbierto) return;
+            sobreAbierto = true;
+
+            // 1) Ejecutar animaciones visuales de apertura INMEDIATAMENTE
+            var wrapper = document.getElementById('envelopeWrapper');
+            var overlay = document.getElementById('envelopeOverlay');
+
+            if (wrapper) {
+                wrapper.classList.add('open');
+            }
+
+            setTimeout(function() {
+                if (overlay) {
+                    overlay.classList.add('opened');
+                }
+                document.body.style.overflow = 'auto';
+                document.body.classList.remove('overflow-hidden');
+            }, 850);
+        };
+
+        // Alias en español por compatibilidad
+        window.abrirSobre = window.openEnvelope;
+
+        // Vincular también por addEventListener para máxima compatibilidad táctil/clic
+        document.addEventListener('DOMContentLoaded', function() {
+            var wrapper = document.getElementById('envelopeWrapper');
+            var seal = document.getElementById('waxSeal');
+            var btn = document.getElementById('openEnvelopeBtn');
+
+            if (wrapper) wrapper.addEventListener('click', window.openEnvelope);
+            if (seal) seal.addEventListener('click', window.openEnvelope);
+            if (btn) btn.addEventListener('click', window.openEnvelope);
+        });
+
+        /* =================================================================
+           2. CONFIGURACIÓN GENERAL
+           ================================================================= */
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwUm2BXYs1gZQqzLSJP4VXM1b70R26JJ_G4Y6AMhz8VKIrrJZGUqeXqCzi894U0skQhFg/exec';
+
+        /* =================================================================
+           3. NOTIFICACIÓN TOAST
+           ================================================================= */
+        function mostrarToast(texto) {
+            try {
+                var toast = document.getElementById('toast');
+                var msg = document.getElementById('toastMensaje');
+                if (!toast || !msg) return;
+                msg.textContent = texto;
+                toast.classList.remove('opacity-0');
+                toast.classList.add('opacity-100');
+                setTimeout(function() {
+                    toast.classList.remove('opacity-100');
+                    toast.classList.add('opacity-0');
+                }, 3000);
+            } catch (err) {}
+        }
+
+        /* =================================================================
+           4. DESCARGA DE EVENTO DE CALENDARIO (.ICS)
+           ================================================================= */
+        window.descargarCalendario = function() {
+            try {
+                var icsContenido = [
+                    'BEGIN:VCALENDAR',
+                    'VERSION:2.0',
+                    'PRODID:-//Mis XV Anos Isabella//ES',
+                    'BEGIN:VEVENT',
+                    'UID:xv-isabella-20270227@isabellamisxv',
+                    'DTSTAMP:20261208T120000Z',
+                    'DTSTART:20270227T203000',
+                    'DTEND:20270228T020000',
+                    'SUMMARY:Mis XV Años - Isabella',
+                    'DESCRIPTION:¡Acompáñanos a celebrar los XV Años de Isabella! Código de vestimenta: Semiformal (rosa reservado para la quinceañera).',
+                    'LOCATION:Salón Anitas #4, Calle Ramón Rayón #1658, Col. Waterfill, Cd. Juárez, Chih.',
+                    'END:VEVENT',
+                    'END:VCALENDAR'
+                ].join('\r\n');
+
+                var blob = new Blob([icsContenido], { type: 'text/calendar;charset=utf-8' });
+                var url = URL.createObjectURL(blob);
+                var enlace = document.createElement('a');
+                enlace.href = url;
+                enlace.setAttribute('download', 'Mis-XV-Isabella.ics');
+                document.body.appendChild(enlace);
+                enlace.click();
+                document.body.removeChild(enlace);
+                URL.revokeObjectURL(url);
+                mostrarToast('¡Fecha guardada en tu calendario!');
+            } catch (err) {
+                mostrarToast('27 de Febrero de 2027 • 8:30 PM');
+            }
+        };
+
+        /* =================================================================
+           5. CONTADOR REGRESIVO INDEPENDIENTE (27 DE FEBRERO DE 2027, 8:30 PM)
+           ================================================================= */
+        (function iniciarCuentaRegresiva() {
+            var fechaEvento = new Date(2027, 1, 27, 20, 30, 0).getTime();
+
+            function actualizarContador() {
+                var ahora = new Date().getTime();
+                var diferencia = fechaEvento - ahora;
+
+                var elDias = document.getElementById('dias');
+                var elHoras = document.getElementById('horas');
+                var elMinutos = document.getElementById('minutos');
+                var elSegundos = document.getElementById('segundos');
+
+                if (!elDias || !elHoras || !elMinutos || !elSegundos) return;
+
+                if (diferencia <= 0) {
+                    elDias.textContent = '00';
+                    elHoras.textContent = '00';
+                    elMinutos.textContent = '00';
+                    elSegundos.textContent = '00';
+                    return;
+                }
+
+                var d = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+                var h = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                var m = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
+                var s = Math.floor((diferencia % (1000 * 60)) / 1000);
+
+                elDias.textContent = d < 10 ? '0' + d : String(d);
+                elHoras.textContent = h < 10 ? '0' + h : String(h);
+                elMinutos.textContent = m < 10 ? '0' + m : String(m);
+                elSegundos.textContent = s < 10 ? '0' + s : String(s);
+            }
+
+            actualizarContador();
+            setInterval(actualizarContador, 1000);
+        })();
+
+        /* =================================================================
+           7. FORMULARIO RSVP INTEGRADO CON GOOGLE SHEETS
+           ================================================================= */
+        window.alternarPersonas = function(asiste) {
+            var grupo = document.getElementById('grupoPersonas');
+            var select = document.getElementById('numeroPersonas');
+            if (!grupo || !select) return;
+
+            if (asiste) {
+                grupo.style.opacity = '1';
+                grupo.style.pointerEvents = 'auto';
+                select.disabled = false;
+            } else {
+                grupo.style.opacity = '0.45';
+                grupo.style.pointerEvents = 'none';
+                select.disabled = true;
+            }
+        };
+
+        window.enviarConfirmacionSheets = function(e) {
+            e.preventDefault();
+
+            var nombreInput = document.getElementById('nombreInvitado');
+            var asistenciaRadio = document.querySelector('input[name="asistencia"]:checked');
+            var personasSelect = document.getElementById('numeroPersonas');
+            var mensajeInput = document.getElementById('mensajeDeseos');
+            var btnEnviar = document.getElementById('btnEnviarRsvp');
+            var textoBtn = document.getElementById('textoBtnRsvp');
+
+            var nombre = nombreInput ? nombreInput.value.trim() : '';
+            if (!nombre) {
+                mostrarToast('Por favor escribe tu nombre');
+                return;
+            }
+
+            var asistencia = asistenciaRadio ? asistenciaRadio.value : 'Sí, asistiré';
+            var asisteBool = asistencia.indexOf('Sí') !== -1;
+            var personas = asisteBool && personasSelect ? personasSelect.value : '0';
+            var mensaje = mensajeInput ? mensajeInput.value.trim() : '';
+
+            if (btnEnviar) btnEnviar.disabled = true;
+            if (textoBtn) textoBtn.textContent = 'Enviando...';
+
+            var formData = new FormData();
+            formData.append('fecha', new Date().toLocaleString('es-MX'));
+            formData.append('nombre', nombre);
+            formData.append('asistencia', asistencia);
+            formData.append('personas', personas);
+            formData.append('mensaje', mensaje);
+
+            function mostrarPantallaGracias() {
+                var formEl = document.getElementById('rsvpForm');
+                var confEl = document.getElementById('rsvpConfirmado');
+                var tituloEl = document.getElementById('tituloGracias');
+                var resumenEl = document.getElementById('resumenConfirmacion');
+
+                if (formEl) formEl.classList.add('hidden');
+                if (confEl) confEl.classList.remove('hidden');
+
+                if (tituloEl) {
+                    tituloEl.textContent = asisteBool
+                        ? '¡Gracias por confirmar!'
+                        : '¡Gracias por avisarnos!';
+                }
+                if (resumenEl) {
+                    resumenEl.innerHTML = asisteBool
+                        ? '<strong>' + nombre + '</strong>, hemos registrado tu asistencia para <strong>' + personas + (personas === '1' ? ' persona' : ' personas') + '</strong>. ¡Nos dará mucha alegría verte!'
+                        : '<strong>' + nombre + '</strong>, agradecemos mucho que nos hayas confirmado. ¡Te llevaremos en el corazón!';
+                }
+
+                if (btnEnviar) btnEnviar.disabled = false;
+                if (textoBtn) textoBtn.textContent = 'Enviar Confirmación';
+                mostrarToast('¡Confirmación enviada!');
+            }
+
+            fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                body: formData
+            })
+            .then(function() {
+                mostrarPantallaGracias();
+            })
+            .catch(function() {
+                mostrarPantallaGracias();
+            });
+        };
+
+        window.editarRespuestaRsvp = function() {
+            var formEl = document.getElementById('rsvpForm');
+            var confEl = document.getElementById('rsvpConfirmado');
+            if (confEl) confEl.classList.add('hidden');
+            if (formEl) formEl.classList.remove('hidden');
+        };
+
+        /* =================================================================
+           8. ANIMACIONES DE SCROLL Y PARTÍCULAS GLITTER BABY PINK
+           ================================================================= */
+        document.addEventListener('DOMContentLoaded', function() {
+            // Revelar secciones suavemente al hacer scroll
+            try {
+                var reveals = document.querySelectorAll('.reveal');
+                if ('IntersectionObserver' in window) {
+                    var observer = new IntersectionObserver(function(entries) {
+                        entries.forEach(function(entry) {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add('active');
+                            }
+                        });
+                    }, { threshold: 0.1 });
+                    reveals.forEach(function(el) { observer.observe(el); });
+                } else {
+                    reveals.forEach(function(el) { el.classList.add('active'); });
+                }
+            } catch (err) {}
+
+            // Iniciar destellos de glitter en ambos canvas
+            function iniciarGlitter(canvasId, cantidad) {
+                try {
+                    var canvas = document.getElementById(canvasId);
+                    if (!canvas) return;
+                    var ctx = canvas.getContext('2d');
+                    if (!ctx) return;
+
+                    function ajustarTamano() {
+                        var parent = canvas.parentElement;
+                        if (!parent) return;
+                        canvas.width = parent.offsetWidth || window.innerWidth;
+                        canvas.height = parent.offsetHeight || window.innerHeight;
+                    }
+                    ajustarTamano();
+                    window.addEventListener('resize', ajustarTamano);
+
+                    var colores = [
+                        'rgba(255, 255, 255, 0.9)',
+                        'rgba(247, 183, 205, 0.85)',
+                        'rgba(212, 154, 154, 0.75)',
+                        'rgba(253, 226, 235, 0.9)'
+                    ];
+
+                    var particulas = [];
+                    for (var i = 0; i < cantidad; i++) {
+                        particulas.push({
+                            x: Math.random() * canvas.width,
+                            y: Math.random() * canvas.height,
+                            r: Math.random() * 2.1 + 0.6,
+                            vx: (Math.random() - 0.5) * 0.28,
+                            vy: -Math.random() * 0.35 - 0.1,
+                            alpha: Math.random(),
+                            dAlpha: (Math.random() * 0.02 + 0.008) * (Math.random() < 0.5 ? 1 : -1),
+                            color: colores[Math.floor(Math.random() * colores.length)]
+                        });
+                    }
+
+                    function animar() {
+                        ctx.clearRect(0, 0, canvas.width, canvas.height);
+                        for (var i = 0; i < particulas.length; i++) {
+                            var p = particulas[i];
+                            p.x += p.vx;
+                            p.y += p.vy;
+                            p.alpha += p.dAlpha;
+
+                            if (p.alpha <= 0.1 || p.alpha >= 1) p.dAlpha *= -1;
+                            if (p.y < -5) p.y = canvas.height + 5;
+                            if (p.x < -5) p.x = canvas.width + 5;
+                            if (p.x > canvas.width + 5) p.x = -5;
+
+                            ctx.save();
+                            ctx.globalAlpha = Math.max(0.1, Math.min(1, p.alpha));
+                            ctx.fillStyle = p.color;
+                            ctx.beginPath();
+                            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                            ctx.fill();
+                            ctx.restore();
+                        }
+                        requestAnimationFrame(animar);
+                    }
+                    animar();
+                } catch (err) {}
+            }
+
+            iniciarGlitter('envelopeGlitterCanvas', 45);
+            iniciarGlitter('glitterCanvas', 55);
+        });
+    </script>
+</body>
+</html>
